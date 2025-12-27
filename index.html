@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIỚI THIỆU BẢN THÂN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --court-green: #2d8a6b; /* Đổi sang màu xanh mint đậm hơn để hợp nền */
+            --shuttle-gold: #ffd700;
+            --text-black: #2c3e50;
+            --bg-overlay: rgba(255, 255, 255, 0.85); /* Lớp phủ để đọc chữ rõ hơn */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* THÊM ẢNH NỀN CỦA BẠN */
+            background-image: url('https://cdn.shopvnb.com/uploads/images/tin_tuc/hinh-nen-cau-long-cute-3-1716260863.webp');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: var(--text-black);
+            overflow-x: hidden;
+        }
+
+        /* TẠO ICON QUẢ CẦU LÔNG TRÔI NỔI */
+        .shuttlecock-fly {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            user-select: none;
+            font-size: 35px;
+            color: var(--court-green);
+            text-shadow: 0 0 10px rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--court-green);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-size: 32px; 
+            font-weight: bold; 
+            color: var(--court-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .title-intro {
+            font-size: 18px;
+            color: #555;
+            margin-top: 10px;
+            font-weight: 500;
+            display: block;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 20px;
+            background: var(--bg-overlay);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        /* MENU ACCORDION MỚI */
+        .accordion-item {
+            border: none;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .accordion-header {
+            padding: 18px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            color: var(--court-green);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header {
+            background: var(--court-green);
+            color: #ffffff;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 30px;
+            background: #ffffff;
+            border-top: 1px solid #eee;
+        }
+
+        .accordion-item.active .accordion-content {
+            display: block;
+        }
+
+        /* Định dạng nội dung */
+        .section-title { 
+            font-size: 26px; 
+            font-weight: bold; 
+            margin-bottom: 20px; 
+            color: var(--court-green);
+            border-left: 5px solid var(--court-green);
+            padding-left: 15px;
+        }
+        
+        .info-list { list-style: none; padding: 0; font-size: 16px; line-height: 2; }
+        .info-list li b { color: var(--court-green); }
+        
+        .sub-hobby-title { 
+            font-size: 18px; 
+            font-weight: bold; 
+            margin: 25px 0 10px 0; 
+            display: block; 
+            color: #333;
+            background: #e8f4f1;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        
+        .normal-text { font-size: 16px; margin: 12px 0; line-height: 1.7; color: #444; }
+
+        .quote-decision { 
+            font-size: 20px; 
+            font-style: italic; 
+            text-align: center; 
+            display: block; 
+            margin: 30px 0; 
+            color: var(--court-green);
+            font-weight: 500;
+        }
+
+        /* Vạch chia lưới cầu lông */
+        .court-divider {
+            width: 100%;
+            height: 40px;
+            background: 
+                linear-gradient(90deg, var(--court-green) 1px, transparent 1px) 0 0,
+                linear-gradient(var(--court-green) 1px, transparent 1px) 0 0;
+            background-size: 20px 20px;
+            opacity: 0.2;
+            margin: 30px 0;
+        }
+
+        .img-box { text-align: center; margin: 25px 0; }
+        .img-box img { 
+            max-width: 100%; 
+            height: auto; 
+            border-radius: 12px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 3px solid #fff;
+        }
+
+        footer { 
+            text-align: center; 
+            padding: 40px; 
+            color: #444; 
+            font-size: 15px; 
+            font-weight: bold;
+            background: rgba(255,255,255,0.7);
+        }
+
+        a { color: var(--court-green); text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="shuttlecock-fly" id="s1"><i class="fa-solid fa-shuttlecock">🏸</i></div>
+    <div class="shuttlecock-fly" id="s2"><i class="fa-solid fa-shuttlecock">🏸</i></div>
+    <div class="shuttlecock-fly" id="s3"><i class="fa-solid fa-shuttlecock">🏸</i></div>
+    <div class="shuttlecock-fly" id="s4"><i class="fa-solid fa-shuttlecock">🏸</i></div>
+    <div class="shuttlecock-fly" id="s5"><i class="fa-solid fa-shuttlecock">🏸</i></div>
+
+    <header>
+        <h1>GIỚI THIỆU BẢN THÂN</h1>
+        <span class="title-intro">Xin chào, bảng giới thiệu bản thân của Nguyễn Quang Minh-lớp 12A4!</span>
+    </header>
+
+    <div class="container">
+        
+        <div class="accordion-item">
+            <div class="accordion-header">1. Thông tin cơ bản <i class="fas fa-plus"></i></div>
+            <div class="accordion-content">
+                <div class="section-title">Thông tin cơ bản</div>
+                <ul class="info-list">
+                    <li>· <b>Họ và tên:</b> Nguyễn Quang Minh</li>
+                    <li>· <b>Ngày sinh:</b> 10/12/2008</li>
+                    <li>· <b>Nghề nghiệp:</b> Học sinh</li>
+                    <li>· <b>Trường:</b> THPT Hòn Gai</li>
+                    <li>· <b>Nơi trú:</b> TP Hạ Long, tỉnh Quảng Ninh</li>
+                    <li>· <b>Gmail:</b> minhh081210@gmail.com</li>
+                    <li>· <b>Số điện thoại:</b> 0359185329</li>
+                    <li>· <b>Facebook:</b> <a href="https://www.facebook.com/minhh0121/" target="_blank">Tại đây</a></li>
+                    <li>· <b>Hồi phục năng lượng:</b> Được gặp bạn bè trên trường</li>
+                    <li>· <b>Câu nói tâm đắc:</b> "If you're not a good shot today, don't worry. There are other ways to be useful."</li>
+                </ul>
+                <div class="court-divider"></div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">2. Sở thích cá nhân <i class="fas fa-plus"></i></div>
+            <div class="accordion-content">
+                <div class="section-title">Sở thích</div>
+                
+                <span class="sub-hobby-title">Chơi cầu lông 🏸</span>
+                <p class="normal-text">- Tham gia câu lạc bộ Cầu Lông và là trưởng ban chinh chiến.</p>
+                <div class="img-box">
+                    <img src="https://scontent.fhan9-1.fna.fbcdn.net/v/t39.30808-6/500770643_706557158999821_7039731604734339852_n.jpg?stp=dst-jpg_s590x590_tt6&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_ohc=V9W4EPjKN1oQ7kNvwEm-Kns&_nc_oc=Adl34-tsJM58U3_hfCMGoE7PbN-TTRBbBcxyUAzw06zWkYBgTZuAQJoAy-kaFNGh1NI&_nc_zt=23&_nc_ht=scontent.fhan9-1.fna&_nc_gid=fqXfogPen9Lq1nWnxO4CVQ&oh=00_AfmOEvFVHCM6F00HOSoSZmB0DAoiGxyyK5_IlzyltYQazg&oe=6955D10C" alt="Cầu lông 1">
+                </div>
+                <p class="normal-text">- Có kinh nghiệm chơi Cầu Lông gần chục năm và đạt được nhiều thành tích lớn nhỏ.</p>
+                <div class="img-box">
+                    <img src="https://scontent.fhan9-1.fna.fbcdn.net/v/t39.30808-6/486572736_653084574347080_6169806567326083602_n.jpg?stp=dst-jpg_s590x590_tt6&_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_ohc=8yEyQRJRFHEQ7kNvwGhJce0&_nc_oc=Adkv01Y_q9QJn7T4BfFt-1uE0AmydUWEmyohUH8fv3jr-TetPJKLjMEUKPlP28_I71A&_nc_zt=23&_nc_ht=scontent.fhan9-1.fna&_nc_gid=0L4cY3C3bSinDk200upGpA&oh=00_AfmvWREsyrrHM3vo2hRvckghKOwJ6R46-BUoeVMIYwrG0Q&oe=6955FAE4" alt="Cầu lông 2">
+                </div>
+                
+                <p class="normal-text"><b>Thần tượng truyền cảm hứng:</b></p>
+                <p class="normal-text">· <b>Viktor Axelsen:</b> "Đại đế" với lối chơi cực kỳ khoa học. Tôi học được sự kiên trì và cách điều phối thể lực từ anh ấy.</p>
+<video width="320" height="570" controls style="border-radius: 12px; border: 2px solid #ccc;">
+  <source src="Download (24).mp4" type="video/mp4">
+  Trình duyệt của bạn không hỗ trợ thẻ video này.
+</video>
+                <p class="normal-text">· <b>Kento Momota:</b> Tư duy điều cầu và khả năng phòng thủ là sách giáo khoa cho lối chơi bằng đầu óc.</p>
+<video width="320" controls style="border-radius: 12px; border: 2px solid #333; display: block; margin: 0 auto;">
+  <source src="Download (25).mp4" type="video/mp4">
+  Trình duyệt của bạn không hỗ trợ xem video này.
+</video>
+                <p class="normal-text">· <b>Lee Zii Jia:</b> Những cú phản tạt trái tay (backhand smash) cực kỳ ấn tượng trên YouTube là động lực để tôi thử thách kỹ thuật khó.</p>
+<div style="text-align: center;">
+    <video width="350" controls style="border-radius: 15px; border: 3px solid #000; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+        <source src="Download (23).mp4" type="video/mp4">
+        Trình duyệt của bạn không hỗ trợ xem video này.
+    </video>
+</div>
+
+<span class="sub-hobby-title">Đọc truyện mạng 📱</span>
+                <p class="normal-text">- Legend of the Northern Blade (Huyền thoại Bắc Kiếm): Nét vẽ cực kỳ nghệ thuật và khác biệt. Những chiêu thức võ học trong bộ này được trình bày rất uy lực và phóng khoáng.</p>
+                <div class="img-box"><img src="https://img-cdn.2game.vn/2023/10/09/Manhwa-6.jpg" alt="Northern Blade"></div>
+                
+                <p class="normal-text">- Solo Leveling (Tôi thăng cấp một mình): Tượng đài của dòng truyện thăng cấp. Hành trình từ "thợ săn yếu nhất thế giới" trở thành vị thần của Sung Jin-woo đã trở thành biểu tượng toàn cầu.</p>
+                <div class="img-box"><img src="https://minhtuanmobile.com/uploads/blog/solo-leveling-giai-thich-suc-manh-va-kha-nang-cua-sung-jinwoo-250105123953.jpg" alt="Solo Leveling"></div>
+                
+                <p class="normal-text">- Teenage Mercenary (Lính thuê học đường): Một lính đánh thuê chuyên nghiệp trở về cuộc sống học sinh bình thường nhưng liên tục phải dùng kỹ năng quân đội để bảo vệ gia đình và bạn bè.</p>
+                <div class="img-box"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTB9iJn7ShmlzHHr_g_T96XebyHrhcMJ2P16g&s" alt="Mercenary"></div>
+
+                <span class="sub-hobby-title">Ngủ 💤</span>
+                <p class="normal-text">Một giấc ngủ chất lượng là phương pháp "reset" bản thân hiệu quả nhất. Sau những giờ đấu trí căng thẳng với bài tập hay những trận rank kéo dài, việc tạm thời tách biệt với thế giới để nghỉ ngơi giúp tôi cân bằng lại trạng thái tinh thần. Ngủ không chỉ đơn thuần là nghỉ ngơi, mà là cách để nạp lại đầy đủ năng lượng, sẵn sàng cho những kế hoạch và thử thách mới vào ngày mai.</p>
+                
+                <div class="court-divider"></div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">3. Hành trình tri thức <i class="fas fa-plus"></i></div>
+            <div class="accordion-content">
+                <div class="section-title">Lộ trình chinh phục Đại học</div>
+                <p class="normal-text">· <b>Nền tảng:</b> Tập trung tổ hợp A00 (Toán, Lý, Hóa) để theo đuổi ngành Kỹ thuật.</p>
+                <p class="normal-text">· <b>Chiến lược:</b> Hoàn thành sớm chương trình cơ bản, dành thời gian đào sâu kiến thức nâng cao.</p>
+                <p class="normal-text">· <b>Quyết tâm:</b> Hiện thực hóa mục tiêu trở thành tân sinh viên Đại học Bách khoa.</p>
+                <div class="img-box"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu9YDdtobX-DYFYKBkeRNx-LX-lDZ6fhTYSw&s" alt="bachkhoa"></div>
+                <div class="court-divider"></div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">4. Mục tiêu và ước mơ <i class="fas fa-plus"></i></div>
+            <div class="accordion-content">
+                <div class="section-title">Mục tiêu và ước mơ</div>
+                <p class="normal-text"><b>📍 Đỗ Nguyện vọng 1:</b> Tập trung toàn lực chiếm trọn tấm vé vào ngành học mơ ước.</p>
+                <p class="normal-text"><b>💪 Thể chất:</b> Duy trì kỷ luật tập thể thao mỗi ngày.</p>
+                <span class="quote-decision">"Áp lực tạo nên kim cương. Tôi không dừng lại khi mệt mỏi, tôi chỉ dừng lại khi đã hoàn thành."</span>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 Nguyễn Quang Minh - Lớp 12A4 - THPT Hòn Gai</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                item.classList.toggle('active');
+                const icon = header.querySelector('i');
+                if (item.classList.contains('active')) {
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                } else {
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                }
+            });
+        });
+
+        const shuttles = ['s1', 's2', 's3', 's4', 's5'];
+        shuttles.forEach(id => {
+            const el = document.getElementById(id);
+            let x = Math.random() * window.innerWidth;
+            let y = Math.random() * window.innerHeight;
+            let dx = (Math.random() - 0.5) * 4;
+            let dy = (Math.random() - 0.5) * 4;
+
+            function animate() {
+                x += dx; y += dy;
+                if (x < 0 || x > window.innerWidth - 50) dx = -dx;
+                if (y < 0 || y > window.innerHeight - 50) dy = -dy;
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                el.style.transform = `rotate(${Math.atan2(dy, dx) * 180 / Math.PI}deg)`;
+                requestAnimationFrame(animate);
+            }
+            animate();
+        });
+    </script>
+</body>
+</html>
